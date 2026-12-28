@@ -19,6 +19,7 @@ export function registerHealthRoutes(
   app: FastifyInstance,
   dependencies: HealthRouteDependencies,
 ): void {
+  app.head('/healthz', (_request, reply) => reply.code(200).send());
   app.get('/healthz', async () => ({
     status: 'ok',
     revision: dependencies.revision,
